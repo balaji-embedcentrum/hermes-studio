@@ -55,6 +55,7 @@ import { Route as ApiConnectionStatusRouteImport } from './routes/api/connection
 import { Route as ApiChatEventsRouteImport } from './routes/api/chat-events'
 import { Route as ApiAuthCheckRouteImport } from './routes/api/auth-check'
 import { Route as ApiAuthRouteImport } from './routes/api/auth'
+import { Route as ApiActionsRouteImport } from './routes/api/actions'
 import { Route as ApiWorkspacesOpenRouteImport } from './routes/api/workspaces/open'
 import { Route as ApiWorkspacesListRouteImport } from './routes/api/workspaces/list'
 import { Route as ApiWorkspacesDeleteRouteImport } from './routes/api/workspaces/delete'
@@ -106,6 +107,7 @@ import { Route as ApiAgentSessionsStatusRouteImport } from './routes/api/agent-s
 import { Route as ApiAgentSessionsStartRouteImport } from './routes/api/agent-sessions/start'
 import { Route as ApiAgentSessionsHealthCheckRouteImport } from './routes/api/agent-sessions/health-check'
 import { Route as ApiAgentSessionsEndRouteImport } from './routes/api/agent-sessions/end'
+import { Route as ApiActionIdRouteImport } from './routes/api/action.$id'
 import { Route as ApiSessionsSessionKeyStatusRouteImport } from './routes/api/sessions/$sessionKey.status'
 import { Route as ApiSessionsSessionKeyActiveRunRouteImport } from './routes/api/sessions/$sessionKey.active-run'
 
@@ -337,6 +339,11 @@ const ApiAuthCheckRoute = ApiAuthCheckRouteImport.update({
 const ApiAuthRoute = ApiAuthRouteImport.update({
   id: '/api/auth',
   path: '/api/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiActionsRoute = ApiActionsRouteImport.update({
+  id: '/api/actions',
+  path: '/api/actions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWorkspacesOpenRoute = ApiWorkspacesOpenRouteImport.update({
@@ -595,6 +602,11 @@ const ApiAgentSessionsEndRoute = ApiAgentSessionsEndRouteImport.update({
   path: '/api/agent-sessions/end',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiActionIdRoute = ApiActionIdRouteImport.update({
+  id: '/api/action/$id',
+  path: '/api/action/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSessionsSessionKeyStatusRoute =
   ApiSessionsSessionKeyStatusRouteImport.update({
     id: '/$sessionKey/status',
@@ -622,6 +634,7 @@ export interface FileRoutesByFullPath {
   '/skills': typeof SkillsRoute
   '/terminal': typeof TerminalRoute
   '/terms': typeof TermsRoute
+  '/api/actions': typeof ApiActionsRoute
   '/api/auth': typeof ApiAuthRouteWithChildren
   '/api/auth-check': typeof ApiAuthCheckRoute
   '/api/chat-events': typeof ApiChatEventsRoute
@@ -655,6 +668,7 @@ export interface FileRoutesByFullPath {
   '/settings/providers': typeof SettingsProvidersRoute
   '/chat/': typeof ChatIndexRoute
   '/settings/': typeof SettingsIndexRoute
+  '/api/action/$id': typeof ApiActionIdRoute
   '/api/agent-sessions/end': typeof ApiAgentSessionsEndRoute
   '/api/agent-sessions/health-check': typeof ApiAgentSessionsHealthCheckRoute
   '/api/agent-sessions/start': typeof ApiAgentSessionsStartRoute
@@ -722,6 +736,7 @@ export interface FileRoutesByTo {
   '/skills': typeof SkillsRoute
   '/terminal': typeof TerminalRoute
   '/terms': typeof TermsRoute
+  '/api/actions': typeof ApiActionsRoute
   '/api/auth': typeof ApiAuthRouteWithChildren
   '/api/auth-check': typeof ApiAuthCheckRoute
   '/api/chat-events': typeof ApiChatEventsRoute
@@ -755,6 +770,7 @@ export interface FileRoutesByTo {
   '/settings/providers': typeof SettingsProvidersRoute
   '/chat': typeof ChatIndexRoute
   '/settings': typeof SettingsIndexRoute
+  '/api/action/$id': typeof ApiActionIdRoute
   '/api/agent-sessions/end': typeof ApiAgentSessionsEndRoute
   '/api/agent-sessions/health-check': typeof ApiAgentSessionsHealthCheckRoute
   '/api/agent-sessions/start': typeof ApiAgentSessionsStartRoute
@@ -824,6 +840,7 @@ export interface FileRoutesById {
   '/skills': typeof SkillsRoute
   '/terminal': typeof TerminalRoute
   '/terms': typeof TermsRoute
+  '/api/actions': typeof ApiActionsRoute
   '/api/auth': typeof ApiAuthRouteWithChildren
   '/api/auth-check': typeof ApiAuthCheckRoute
   '/api/chat-events': typeof ApiChatEventsRoute
@@ -857,6 +874,7 @@ export interface FileRoutesById {
   '/settings/providers': typeof SettingsProvidersRoute
   '/chat/': typeof ChatIndexRoute
   '/settings/': typeof SettingsIndexRoute
+  '/api/action/$id': typeof ApiActionIdRoute
   '/api/agent-sessions/end': typeof ApiAgentSessionsEndRoute
   '/api/agent-sessions/health-check': typeof ApiAgentSessionsHealthCheckRoute
   '/api/agent-sessions/start': typeof ApiAgentSessionsStartRoute
@@ -927,6 +945,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/terminal'
     | '/terms'
+    | '/api/actions'
     | '/api/auth'
     | '/api/auth-check'
     | '/api/chat-events'
@@ -960,6 +979,7 @@ export interface FileRouteTypes {
     | '/settings/providers'
     | '/chat/'
     | '/settings/'
+    | '/api/action/$id'
     | '/api/agent-sessions/end'
     | '/api/agent-sessions/health-check'
     | '/api/agent-sessions/start'
@@ -1027,6 +1047,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/terminal'
     | '/terms'
+    | '/api/actions'
     | '/api/auth'
     | '/api/auth-check'
     | '/api/chat-events'
@@ -1060,6 +1081,7 @@ export interface FileRouteTypes {
     | '/settings/providers'
     | '/chat'
     | '/settings'
+    | '/api/action/$id'
     | '/api/agent-sessions/end'
     | '/api/agent-sessions/health-check'
     | '/api/agent-sessions/start'
@@ -1128,6 +1150,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/terminal'
     | '/terms'
+    | '/api/actions'
     | '/api/auth'
     | '/api/auth-check'
     | '/api/chat-events'
@@ -1161,6 +1184,7 @@ export interface FileRouteTypes {
     | '/settings/providers'
     | '/chat/'
     | '/settings/'
+    | '/api/action/$id'
     | '/api/agent-sessions/end'
     | '/api/agent-sessions/health-check'
     | '/api/agent-sessions/start'
@@ -1230,6 +1254,7 @@ export interface RootRouteChildren {
   SkillsRoute: typeof SkillsRoute
   TerminalRoute: typeof TerminalRoute
   TermsRoute: typeof TermsRoute
+  ApiActionsRoute: typeof ApiActionsRoute
   ApiAuthRoute: typeof ApiAuthRouteWithChildren
   ApiAuthCheckRoute: typeof ApiAuthCheckRoute
   ApiChatEventsRoute: typeof ApiChatEventsRoute
@@ -1260,6 +1285,7 @@ export interface RootRouteChildren {
   ApiWorkspaceRoute: typeof ApiWorkspaceRoute
   ChatSessionKeyRoute: typeof ChatSessionKeyRoute
   ChatIndexRoute: typeof ChatIndexRoute
+  ApiActionIdRoute: typeof ApiActionIdRoute
   ApiAgentSessionsEndRoute: typeof ApiAgentSessionsEndRoute
   ApiAgentSessionsHealthCheckRoute: typeof ApiAgentSessionsHealthCheckRoute
   ApiAgentSessionsStartRoute: typeof ApiAgentSessionsStartRoute
@@ -1625,6 +1651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/actions': {
+      id: '/api/actions'
+      path: '/api/actions'
+      fullPath: '/api/actions'
+      preLoaderRoute: typeof ApiActionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/workspaces/open': {
       id: '/api/workspaces/open'
       path: '/api/workspaces/open'
@@ -1982,6 +2015,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAgentSessionsEndRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/action/$id': {
+      id: '/api/action/$id'
+      path: '/api/action/$id'
+      fullPath: '/api/action/$id'
+      preLoaderRoute: typeof ApiActionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/sessions/$sessionKey/status': {
       id: '/api/sessions/$sessionKey/status'
       path: '/$sessionKey/status'
@@ -2106,6 +2146,7 @@ const rootRouteChildren: RootRouteChildren = {
   SkillsRoute: SkillsRoute,
   TerminalRoute: TerminalRoute,
   TermsRoute: TermsRoute,
+  ApiActionsRoute: ApiActionsRoute,
   ApiAuthRoute: ApiAuthRouteWithChildren,
   ApiAuthCheckRoute: ApiAuthCheckRoute,
   ApiChatEventsRoute: ApiChatEventsRoute,
@@ -2136,6 +2177,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWorkspaceRoute: ApiWorkspaceRoute,
   ChatSessionKeyRoute: ChatSessionKeyRoute,
   ChatIndexRoute: ChatIndexRoute,
+  ApiActionIdRoute: ApiActionIdRoute,
   ApiAgentSessionsEndRoute: ApiAgentSessionsEndRoute,
   ApiAgentSessionsHealthCheckRoute: ApiAgentSessionsHealthCheckRoute,
   ApiAgentSessionsStartRoute: ApiAgentSessionsStartRoute,

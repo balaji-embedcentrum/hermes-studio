@@ -90,6 +90,13 @@ class NodeFileOps implements FileOps {
     return fs.readFile(fsPath, 'utf8')
   }
 
+  /** Persist a file, creating parent directories as needed (e.g. `.sylang/`).
+   *  Required by the Action framework's atomic writer + audit append. */
+  async writeFile(fsPath: string, content: string): Promise<void> {
+    await fs.mkdir(path.dirname(fsPath), { recursive: true })
+    await fs.writeFile(fsPath, content, 'utf8')
+  }
+
   async readDirectory(fsPath: string): Promise<string[]> {
     try {
       return await fs.readdir(fsPath)
@@ -222,6 +229,25 @@ class BatchAgentFileOps implements FileOps {
     }
   }
 
+  /** Persist a file through the agent (POST /ws/{repo}/file) and refresh the
+   *  local content cache so subsequent reads/reindex see the new bytes.
+   *  Calls the agent's existing API only — hermes-agent itself is untouched. */
+  async writeFile(fsPath: string, content: string): Promise<void> {
+    const relInRepo = fsPath.startsWith(`${this.workspacePrefix}/`)
+      ? fsPath.slice(this.workspacePrefix.length + 1)
+      : fsPath
+    const r = await fetch(
+      `${this.hermesUrl}/ws/${encodeURIComponent(this.repo)}/file`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...this.headers() },
+        body: JSON.stringify({ path: relInRepo, content }),
+      },
+    )
+    if (!r.ok) throw new Error(`BatchAgentFileOps.writeFile: HTTP ${r.status} for ${relInRepo}`)
+    this.contentCache.set(fsPath, content)
+  }
+
   async readDirectory(_fsPath: string): Promise<string[]> { return [] }
 
   async fileExists(fsPath: string): Promise<boolean> {
@@ -252,9 +278,22 @@ export class ServerSymbolManager extends SylangSymbolManagerCore {
     super(serverLogger, fileOps)
   }
 
+  /**
+   * Root the Action framework writes relative to (audit log `.sylang/audit.jsonl`).
+   * Local mode: absolute fs path; agent mode: the virtual "{userId}/{login}/{repo}"
+   * prefix. Set by {@link getWorkspaceManager} after init.
+   */
+  actionWorkspaceRoot = ''
+
   /** Expose protected maps as public for route handlers */
   get allDocuments() { return this.documents }
   get allGlobalIdentifiers() { return this.globalIdentifiers }
+
+  /** The FileOps used during init — shared with the Action framework so writes
+   *  and the post-write incremental reindex go through the same layer. */
+  getFileOps(): FileOps {
+    return this.fileOps
+  }
 
   /** Expose protected parseDocumentContent for single-file updates */
   async parseContent(filePath: string, content: string): Promise<void> {
@@ -461,6 +500,7 @@ export async function getWorkspaceManager(
   const virtualRoot = agent.url
     ? workspacePrefix
     : path.join(WORKSPACE_ROOT, workspacePrefix)
+  manager.actionWorkspaceRoot = virtualRoot
 
   const initPromise = manager.initializeWorkspace(virtualRoot).then(() => {
     // After all files are parsed, resolve `use` imports so that

@@ -19,6 +19,7 @@ import {
   type SylangTiptapDocument,
 } from '@sylang/react'
 import { NestMenuBar } from './nest-menu-bar'
+import { SymbolActionsMenu } from './symbol-actions/SymbolActionsMenu'
 
 // Inline views are lazy-loaded to keep the initial editor bundle small.
 // Each one is a self-contained React component bound to an analysis API
@@ -362,6 +363,12 @@ export function SylangFileEditor({ filePath, fileName, focusSymbolId, onNavigate
         <NestMenuBar
           workspacePath={filePath}
           onViewChange={(v) => setActiveView(v)}
+        />
+        {/* Governed model mutations — every edit routes through /api/action/:id,
+            never a raw file write. Re-read from disk after a successful action. */}
+        <SymbolActionsMenu
+          workspacePath={filePath}
+          onApplied={() => setRefreshNonce((n) => n + 1)}
         />
         {activeView && (
           <button
