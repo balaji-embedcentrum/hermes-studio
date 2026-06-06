@@ -13,6 +13,7 @@ import {
 import { getChatMode } from '../../server/gateway-capabilities'
 import { validateSession } from '../../server/agent-sessions'
 import { invalidateWorkspace } from '../../sylang/symbolManager/workspaceSymbolCache'
+import { reindexFromToolFrame } from '../../sylang/store'
 import {
   
   
@@ -638,6 +639,10 @@ export const Route = createFileRoute('/api/send-stream')({
                         FILE_MUTATING_TOOLS.has(t.name)
                       ) {
                         invalidateWorkspace(workspaceRelPath)
+                        // Best-effort: incrementally reindex the written file
+                        // into the persistent graph store. No-op unless
+                        // SYLANG_STORE_ENABLED; never blocks the stream.
+                        void reindexFromToolFrame(userId, workspaceRelPath, t.name, t.args)
                       }
                       sendEvent('tool', {
                         phase: t.phase,
@@ -897,6 +902,13 @@ export const Route = createFileRoute('/api/send-stream')({
                       // agent file mutations only show up here.
                       if (workspaceRelPath && FILE_MUTATING_TOOLS.has(toolName)) {
                         invalidateWorkspace(workspaceRelPath)
+                        // Best-effort incremental store reindex (see portable branch).
+                        void reindexFromToolFrame(
+                          authUserForSession?.userId,
+                          workspaceRelPath,
+                          toolName,
+                          getToolArgs(data),
+                        )
                       }
                       const translated = {
                         phase: 'complete',
