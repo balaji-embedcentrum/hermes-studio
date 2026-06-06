@@ -22,6 +22,7 @@ import fs from 'node:fs/promises'
 import { SylangSymbolManagerCore } from '@sylang/core'
 import type { ISylangLogger } from '@sylang/core'
 import type { FileOps } from '@sylang/core'
+import { reindexSingleFile, removeSingleFile } from '../store'
 
 const WORKSPACE_ROOT = (
   process.env.HERMES_WORKSPACE_DIR || path.join(os.homedir(), '.hermes')
@@ -511,6 +512,13 @@ export async function updateCachedDocument(
     entry.manager.clearImportResolutions()
     entry.manager.resolveAllImports()
   }
+  // Back the cache with the persistent store: incrementally reindex just this
+  // file (no-op unless SYLANG_STORE_ENABLED). userId is the first segment of the
+  // workspace path; the workspace key is the "{userId}/{login}/{repo}" prefix.
+  const userId = parsed.workspacePrefix.split('/')[0]
+  if (userId) {
+    void reindexSingleFile({ userId, workspace: parsed.workspacePrefix }, filePath, content)
+  }
 }
 
 /**
@@ -533,6 +541,11 @@ export function removeCachedDocument(
     entry.manager.removeDocument(filePath)
     entry.manager.clearImportResolutions()
     entry.manager.resolveAllImports()
+  }
+  // Mirror the removal in the persistent store (no-op unless enabled).
+  const userId = parsed.workspacePrefix.split('/')[0]
+  if (userId) {
+    void removeSingleFile({ userId, workspace: parsed.workspacePrefix }, filePath)
   }
 }
 
