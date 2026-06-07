@@ -65,10 +65,12 @@ import { Route as ApiSylangTraceabilityRouteImport } from './routes/api/sylang/t
 import { Route as ApiSylangSymbolsRouteImport } from './routes/api/sylang/symbols'
 import { Route as ApiSylangSymbolDetailsRouteImport } from './routes/api/sylang/symbol-details'
 import { Route as ApiSylangSpecRenderRouteImport } from './routes/api/sylang/spec-render'
+import { Route as ApiSylangModelAsofRouteImport } from './routes/api/sylang/model-asof'
 import { Route as ApiSylangFmeaRouteImport } from './routes/api/sylang/fmea'
 import { Route as ApiSylangDiagramRouteImport } from './routes/api/sylang/diagram'
 import { Route as ApiSylangDashRenderRouteImport } from './routes/api/sylang/dash-render'
 import { Route as ApiSylangCoverageRouteImport } from './routes/api/sylang/coverage'
+import { Route as ApiSylangAuditRouteImport } from './routes/api/sylang/audit'
 import { Route as ApiSkillsUninstallRouteImport } from './routes/api/skills/uninstall'
 import { Route as ApiSkillsInstallRouteImport } from './routes/api/skills/install'
 import { Route as ApiSkillsHubSearchRouteImport } from './routes/api/skills/hub-search'
@@ -389,6 +391,11 @@ const ApiSylangSpecRenderRoute = ApiSylangSpecRenderRouteImport.update({
   path: '/api/sylang/spec-render',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSylangModelAsofRoute = ApiSylangModelAsofRouteImport.update({
+  id: '/api/sylang/model-asof',
+  path: '/api/sylang/model-asof',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSylangFmeaRoute = ApiSylangFmeaRouteImport.update({
   id: '/api/sylang/fmea',
   path: '/api/sylang/fmea',
@@ -407,6 +414,11 @@ const ApiSylangDashRenderRoute = ApiSylangDashRenderRouteImport.update({
 const ApiSylangCoverageRoute = ApiSylangCoverageRouteImport.update({
   id: '/api/sylang/coverage',
   path: '/api/sylang/coverage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSylangAuditRoute = ApiSylangAuditRouteImport.update({
+  id: '/api/sylang/audit',
+  path: '/api/sylang/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSkillsUninstallRoute = ApiSkillsUninstallRouteImport.update({
@@ -692,10 +704,12 @@ export interface FileRoutesByFullPath {
   '/api/skills/hub-search': typeof ApiSkillsHubSearchRoute
   '/api/skills/install': typeof ApiSkillsInstallRoute
   '/api/skills/uninstall': typeof ApiSkillsUninstallRoute
+  '/api/sylang/audit': typeof ApiSylangAuditRoute
   '/api/sylang/coverage': typeof ApiSylangCoverageRoute
   '/api/sylang/dash-render': typeof ApiSylangDashRenderRoute
   '/api/sylang/diagram': typeof ApiSylangDiagramRoute
   '/api/sylang/fmea': typeof ApiSylangFmeaRoute
+  '/api/sylang/model-asof': typeof ApiSylangModelAsofRoute
   '/api/sylang/spec-render': typeof ApiSylangSpecRenderRoute
   '/api/sylang/symbol-details': typeof ApiSylangSymbolDetailsRoute
   '/api/sylang/symbols': typeof ApiSylangSymbolsRoute
@@ -792,10 +806,12 @@ export interface FileRoutesByTo {
   '/api/skills/hub-search': typeof ApiSkillsHubSearchRoute
   '/api/skills/install': typeof ApiSkillsInstallRoute
   '/api/skills/uninstall': typeof ApiSkillsUninstallRoute
+  '/api/sylang/audit': typeof ApiSylangAuditRoute
   '/api/sylang/coverage': typeof ApiSylangCoverageRoute
   '/api/sylang/dash-render': typeof ApiSylangDashRenderRoute
   '/api/sylang/diagram': typeof ApiSylangDiagramRoute
   '/api/sylang/fmea': typeof ApiSylangFmeaRoute
+  '/api/sylang/model-asof': typeof ApiSylangModelAsofRoute
   '/api/sylang/spec-render': typeof ApiSylangSpecRenderRoute
   '/api/sylang/symbol-details': typeof ApiSylangSymbolDetailsRoute
   '/api/sylang/symbols': typeof ApiSylangSymbolsRoute
@@ -894,10 +910,12 @@ export interface FileRoutesById {
   '/api/skills/hub-search': typeof ApiSkillsHubSearchRoute
   '/api/skills/install': typeof ApiSkillsInstallRoute
   '/api/skills/uninstall': typeof ApiSkillsUninstallRoute
+  '/api/sylang/audit': typeof ApiSylangAuditRoute
   '/api/sylang/coverage': typeof ApiSylangCoverageRoute
   '/api/sylang/dash-render': typeof ApiSylangDashRenderRoute
   '/api/sylang/diagram': typeof ApiSylangDiagramRoute
   '/api/sylang/fmea': typeof ApiSylangFmeaRoute
+  '/api/sylang/model-asof': typeof ApiSylangModelAsofRoute
   '/api/sylang/spec-render': typeof ApiSylangSpecRenderRoute
   '/api/sylang/symbol-details': typeof ApiSylangSymbolDetailsRoute
   '/api/sylang/symbols': typeof ApiSylangSymbolsRoute
@@ -997,10 +1015,12 @@ export interface FileRouteTypes {
     | '/api/skills/hub-search'
     | '/api/skills/install'
     | '/api/skills/uninstall'
+    | '/api/sylang/audit'
     | '/api/sylang/coverage'
     | '/api/sylang/dash-render'
     | '/api/sylang/diagram'
     | '/api/sylang/fmea'
+    | '/api/sylang/model-asof'
     | '/api/sylang/spec-render'
     | '/api/sylang/symbol-details'
     | '/api/sylang/symbols'
@@ -1097,10 +1117,12 @@ export interface FileRouteTypes {
     | '/api/skills/hub-search'
     | '/api/skills/install'
     | '/api/skills/uninstall'
+    | '/api/sylang/audit'
     | '/api/sylang/coverage'
     | '/api/sylang/dash-render'
     | '/api/sylang/diagram'
     | '/api/sylang/fmea'
+    | '/api/sylang/model-asof'
     | '/api/sylang/spec-render'
     | '/api/sylang/symbol-details'
     | '/api/sylang/symbols'
@@ -1198,10 +1220,12 @@ export interface FileRouteTypes {
     | '/api/skills/hub-search'
     | '/api/skills/install'
     | '/api/skills/uninstall'
+    | '/api/sylang/audit'
     | '/api/sylang/coverage'
     | '/api/sylang/dash-render'
     | '/api/sylang/diagram'
     | '/api/sylang/fmea'
+    | '/api/sylang/model-asof'
     | '/api/sylang/spec-render'
     | '/api/sylang/symbol-details'
     | '/api/sylang/symbols'
@@ -1285,10 +1309,12 @@ export interface RootRouteChildren {
   ApiProfilesListRoute: typeof ApiProfilesListRoute
   ApiProfilesReadRoute: typeof ApiProfilesReadRoute
   ApiProfilesRenameRoute: typeof ApiProfilesRenameRoute
+  ApiSylangAuditRoute: typeof ApiSylangAuditRoute
   ApiSylangCoverageRoute: typeof ApiSylangCoverageRoute
   ApiSylangDashRenderRoute: typeof ApiSylangDashRenderRoute
   ApiSylangDiagramRoute: typeof ApiSylangDiagramRoute
   ApiSylangFmeaRoute: typeof ApiSylangFmeaRoute
+  ApiSylangModelAsofRoute: typeof ApiSylangModelAsofRoute
   ApiSylangSpecRenderRoute: typeof ApiSylangSpecRenderRoute
   ApiSylangSymbolDetailsRoute: typeof ApiSylangSymbolDetailsRoute
   ApiSylangSymbolsRoute: typeof ApiSylangSymbolsRoute
@@ -1695,6 +1721,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSylangSpecRenderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/sylang/model-asof': {
+      id: '/api/sylang/model-asof'
+      path: '/api/sylang/model-asof'
+      fullPath: '/api/sylang/model-asof'
+      preLoaderRoute: typeof ApiSylangModelAsofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/sylang/fmea': {
       id: '/api/sylang/fmea'
       path: '/api/sylang/fmea'
@@ -1721,6 +1754,13 @@ declare module '@tanstack/react-router' {
       path: '/api/sylang/coverage'
       fullPath: '/api/sylang/coverage'
       preLoaderRoute: typeof ApiSylangCoverageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sylang/audit': {
+      id: '/api/sylang/audit'
+      path: '/api/sylang/audit'
+      fullPath: '/api/sylang/audit'
+      preLoaderRoute: typeof ApiSylangAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/skills/uninstall': {
@@ -2161,10 +2201,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiProfilesListRoute: ApiProfilesListRoute,
   ApiProfilesReadRoute: ApiProfilesReadRoute,
   ApiProfilesRenameRoute: ApiProfilesRenameRoute,
+  ApiSylangAuditRoute: ApiSylangAuditRoute,
   ApiSylangCoverageRoute: ApiSylangCoverageRoute,
   ApiSylangDashRenderRoute: ApiSylangDashRenderRoute,
   ApiSylangDiagramRoute: ApiSylangDiagramRoute,
   ApiSylangFmeaRoute: ApiSylangFmeaRoute,
+  ApiSylangModelAsofRoute: ApiSylangModelAsofRoute,
   ApiSylangSpecRenderRoute: ApiSylangSpecRenderRoute,
   ApiSylangSymbolDetailsRoute: ApiSylangSymbolDetailsRoute,
   ApiSylangSymbolsRoute: ApiSylangSymbolsRoute,

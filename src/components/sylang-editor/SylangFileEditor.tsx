@@ -27,6 +27,7 @@ import { NestMenuBar } from './nest-menu-bar'
 const FmeaView = lazy(() => import('./inline-views/fmea-view'))
 const CoverageView = lazy(() => import('./inline-views/coverage-view'))
 const TraceabilityView = lazy(() => import('./inline-views/traceability-view'))
+const ProvenanceView = lazy(() => import('./inline-views/provenance-view'))
 
 type SaveStatus = 'saved' | 'saving' | 'unsaved' | null
 
@@ -869,6 +870,8 @@ function InlineView({
       return <CoverageView workspace={workspace} onNavigate={onNavigate} />
     case 'traceability':
       return <TraceabilityView workspace={workspace} />
+    case 'provenance':
+      return <ProvenanceView workspace={workspace} />
     case 'iso26262':
     case 'aspice':
       return <ComingSoon view={view} />
