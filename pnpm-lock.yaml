@@ -68,12 +68,15 @@ importers:
       '@supabase/supabase-js':
         specifier: ^2.103.0
         version: 2.105.4
+      '@sylang/actions':
+        specifier: link:../sylang-core-actions/packages/actions
+        version: link:../sylang-core-actions/packages/actions
       '@sylang/code-editor':
         specifier: ^0.1.0
         version: 0.1.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@sylang/core':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: link:../sylang-core-actions/packages/core
+        version: link:../sylang-core-actions/packages/core
       '@sylang/diagrams':
         specifier: ^0.1.0
         version: 0.1.0
