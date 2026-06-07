@@ -34,6 +34,7 @@ type Props = {
 const VIEW_MAP: Record<string, string> = {
   '/analysis/coverage': 'coverage',
   '/analysis/traceability': 'traceability',
+  '/analysis/provenance': 'provenance',
   '/analysis/fmea': 'fmea',
   '/analysis/iso26262': 'iso26262',
   '/analysis/aspice': 'aspice',
@@ -92,6 +93,18 @@ export function NestMenuBar({ onViewChange }: Props) {
             onMouseLeave={itemUnhover}
           >
             Traceability Graph
+          </div>
+          <div
+            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-[450] cursor-pointer"
+            style={itemStyle}
+            onClick={() => {
+              setAnalysisOpen(false)
+              goTo('/analysis/provenance')
+            }}
+            onMouseEnter={itemHover}
+            onMouseLeave={itemUnhover}
+          >
+            Provenance &amp; History
           </div>
           <div
             className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-[450] cursor-pointer"

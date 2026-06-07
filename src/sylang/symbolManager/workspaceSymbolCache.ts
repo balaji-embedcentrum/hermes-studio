@@ -249,8 +249,24 @@ function parseExtensions(pattern: string): Set<string> {
 // ─── ServerSymbolManager ───────────────────────────────────────────────────
 
 export class ServerSymbolManager extends SylangSymbolManagerCore {
-  constructor(fileOps: FileOps) {
+  /** Root the FileOps resolves repo-relative paths against (virtual prefix in
+   *  remote mode, an absolute fs path in local mode). Used by readRepoFile(). */
+  private repoRoot = ''
+
+  constructor(fileOps: FileOps, repoRoot = '') {
     super(serverLogger, fileOps)
+    this.repoRoot = repoRoot
+  }
+
+  /**
+   * Read a repo-relative file (e.g. `.sylang/audit.jsonl`) through the same
+   * FileOps used during init, resolving it against the manager's root so it
+   * works in both local (fs) and remote (adapter) modes.
+   */
+  readRepoFile(relInRepo: string): Promise<string> {
+    const rel = relInRepo.replace(/^\/+/, '')
+    const full = this.repoRoot ? `${this.repoRoot.replace(/\/+$/, '')}/${rel}` : rel
+    return this.fileOps.readFile(full)
   }
 
   /** Expose protected maps as public for route handlers */
@@ -455,13 +471,13 @@ export async function getWorkspaceManager(
     ? new BatchAgentFileOps(agent.url, repo, workspacePrefix, agent.apiKey)
     : new NodeFileOps(path.join(WORKSPACE_ROOT, workspacePrefix))
 
-  const manager = new ServerSymbolManager(fileOps)
-
   // Use the virtual workspace prefix as the project root for agent mode;
   // for local mode we resolve to the real fs path.
   const virtualRoot = agent.url
     ? workspacePrefix
     : path.join(WORKSPACE_ROOT, workspacePrefix)
+
+  const manager = new ServerSymbolManager(fileOps, virtualRoot)
 
   const initPromise = manager.initializeWorkspace(virtualRoot).then(() => {
     // After all files are parsed, resolve `use` imports so that
